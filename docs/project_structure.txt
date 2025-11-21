@@ -1,0 +1,72 @@
+myos/
+│
+├── build/                 # All temporary/generated build artifacts go here.
+│   ├── iso/               # GRUB-ready ISO tree (boot/, grub/, kernel.elf, etc.)
+│   └── obj/               # Object files (.o)
+│
+├── boot/                  # Bootloader-related code
+│   ├── grub/              # GRUB config
+│   │   └── grub.cfg
+│   ├── multiboot/         # Multiboot2 header and support files
+│   │   ├── multiboot_header.S
+│   │   └── multiboot_specs.txt   # (optional notes for yourself)
+│   └── entry/             # CPU entry, long-mode switch, early platform code
+│       ├── entry32.S
+│       └── entry64.S
+│
+├── kernel/                # Kernel proper
+│   ├── arch/              # Architecture-specific code (x86_64)
+│   │   └── x86_64/
+│   │       ├── mm/        # Paging, PML4 setup, frame allocator
+│   │       │   ├── paging.c
+│   │       │   └── paging.h
+│   │       ├── interrupts/
+│   │       │   ├── idt.c
+│   │       │   ├── idt.h
+│   │       │   ├── isr.S
+│   │       │   └── irq.c
+│   │       ├── gdt/
+│   │       │   ├── gdt.c
+│   │       │   └── gdt.h
+│   │       ├── cpufeatures.c
+│   │       └── cpufeatures.h
+│   │
+│   ├── drivers/           # Hardware drivers (framebuffer, keyboard, rtc…)
+│   │   ├── framebuffer.c
+│   │   ├── keyboard.c
+│   │   └── pci.c
+│   │
+│   ├── fs/                # Filesystems (VFS, ext2, initrd parsing)
+│   │   ├── vfs.c
+│   │   └── vfs.h
+│   │
+│   ├── lib/               # Kernel-side libs (string/mem, logging, util)
+│   │   ├── string.c
+│   │   ├── memory.c
+│   │   └── panic.c
+│   │
+│   ├── scheduler/         # (Future) tasking, context switch, user mode
+│   │   ├── task.c
+│   │   └── task.h
+│   │
+│   ├── kernel.c           # Main entry point (kernel_main)
+│   └── kernel.h
+│
+├── scripts/               # Utility scripts for building/toolchain/ISO
+│   ├── build_iso.sh
+│   ├── run_qemu.sh
+│   └── debug_gdb.sh
+│
+├── toolchain/             # Cross-compiler build scripts or prebuilts
+│   ├── build_gcc.sh
+│   ├── build_binutils.sh
+│   └── README.md
+│
+├── include/               # Shared headers
+│   ├── stdint.h
+│   ├── stdbool.h
+│   └── common.h
+│
+├── link.ld                # Kernel linker script
+├── Makefile               # Top-level build orchestration
+└── README.md
